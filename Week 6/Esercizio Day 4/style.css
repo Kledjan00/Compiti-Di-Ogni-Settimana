@@ -1,0 +1,132 @@
+.btn-primary,
+.bg-primary,
+.navbar.bg-primary {
+  background-color: hsl(150, 60%, 30%) !important;
+  border-color: hsl(150, 60%, 30%) !important;
+}
+
+.text-primary {
+  color: hsl(150, 60%, 30%) !important;
+}
+
+.btn-primary:hover {
+  background-color: hsl(150, 60%, 20%) !important;
+}
+
+.btn-outline-primary {
+  color: hsl(150, 60%, 30%);
+  border-color: hsl(150, 60%, 30%);
+}
+.btn-outline-primary:hover, .btn-outline-primary.active {
+  background-color: hsl(150, 60%, 30%);
+  border-color: hsl(150, 60%, 30%);
+  color: #ffffff;
+}
+
+body {
+  background-color: #fafafa;
+  color: #1a1a1a;
+}
+body .card {
+  background-color: #ffffff;
+  border-color: #e0e0e0;
+  color: #1a1a1a;
+}
+body .card .card-text {
+  color: #6c757d;
+}
+body .card-footer {
+  background-color: #ffffff;
+}
+body aside .bg-body-tertiary {
+  background-color: #ffffff !important;
+  border-color: #e0e0e0 !important;
+  color: #1a1a1a;
+}
+body .modal-content {
+  background-color: #ffffff;
+  color: #1a1a1a;
+}
+body {
+  transition: background-color 200ms ease, color 200ms ease;
+}
+
+body.dark {
+  background-color: #121212;
+  color: #f1f1f1;
+}
+body.dark .card {
+  background-color: #1f1f1f;
+  border-color: #3a3a3a;
+  color: #f1f1f1;
+}
+body.dark .card .card-text {
+  color: #adb5bd;
+}
+body.dark .card-footer {
+  background-color: #1f1f1f;
+}
+body.dark aside .bg-body-tertiary {
+  background-color: #1f1f1f !important;
+  border-color: #3a3a3a !important;
+  color: #f1f1f1;
+}
+body.dark .modal-content {
+  background-color: #1f1f1f;
+  color: #f1f1f1;
+}
+body.dark .navbar {
+  background-color: hsl(150, 60%, 15%) !important;
+}
+body.dark .card.scarpe .card-title {
+  color: hsl(220, 60%, 65%);
+}
+body.dark .btn-outline-primary:not(.active):not(:hover) {
+  color: hsl(150, 60%, 55%);
+}
+body.dark .btn-close {
+  filter: invert(1);
+}
+
+.card {
+  border-radius: 10px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 200ms ease, transform 200ms ease;
+}
+.card:hover {
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.25);
+  transform: translateY(-3px);
+}
+.card .card-title {
+  font-weight: bold;
+}
+
+.card.scarpe {
+  border-top: 4px solid hsl(220, 60%, 40%) !important;
+}
+.card.scarpe .card-title {
+  color: hsl(220, 60%, 40%);
+}
+.card.scarpe:hover {
+  box-shadow: 0 6px 18px rgba(16%, 32%, 64%, 0.3);
+}
+
+.card.abbigliamento {
+  border-top: 4px solid hsl(0, 70%, 50%) !important;
+}
+.card.abbigliamento .card-title {
+  color: hsl(0, 70%, 50%);
+}
+.card.abbigliamento:hover {
+  box-shadow: 0 6px 18px rgba(85%, 15%, 15%, 0.3);
+}
+
+.card.accessori {
+  border-top: 4px solid hsl(45, 90%, 50%) !important;
+}
+.card.accessori .card-title {
+  color: hsl(45, 90%, 50%);
+}
+.card.accessori:hover {
+  box-shadow: 0 6px 18px rgba(95%, 72.5%, 5%, 0.3);
+}

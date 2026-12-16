@@ -1,0 +1,150 @@
+// EpiShop - Week 6 Day 4: tema verde, card per categoria, tema scuro
+@use "sass:color";
+
+// ---- variabili ----
+$brand-primary: hsl(150, 60%, 30%); // verde
+$radius-base: 10px;
+$shadow-card: 0 2px 6px rgba(0, 0, 0, 0.1);
+$shadow-card-hover: 0 10px 22px rgba(0, 0, 0, 0.25);
+
+// verde più scuro per la navbar nel tema scuro
+
+$brand-primary-dark: color.adjust($brand-primary, $lightness: -15%);
+
+// ---- il primario di Bootstrap diventa verde ----
+// !important: su .bg-primary e .text-primary lo usa anche Bootstrap,
+// sui bottoni serve a coprire anche lo stato premuto
+.btn-primary,
+.bg-primary,
+.navbar.bg-primary {
+	background-color: $brand-primary !important;
+	border-color: $brand-primary !important;
+}
+
+.text-primary {
+	color: $brand-primary !important;
+}
+
+.btn-primary:hover {
+	background-color: color.adjust($brand-primary, $lightness: -10%) !important;
+}
+
+.btn-outline-primary {
+	color: $brand-primary;
+	border-color: $brand-primary;
+
+	&:hover,
+	&.active {
+		background-color: $brand-primary;
+		border-color: $brand-primary;
+		color: #ffffff;
+	}
+}
+
+// ---- mixin tema: le regole sono scritte una volta, cambiano solo i colori ----
+@mixin tema($bg, $testo, $card-bg, $bordo, $muted) {
+	background-color: $bg;
+	color: $testo;
+
+	.card {
+		background-color: $card-bg;
+		border-color: $bordo;
+		color: $testo; // senza, titolo e prezzo restano neri anche nel tema scuro
+
+		.card-text {
+			color: $muted;
+		}
+	}
+
+	// le mie card non hanno il footer
+	.card-footer {
+		background-color: $card-bg;
+	}
+
+	// nella sidebar ho bg-body-tertiary
+	aside .bg-body-tertiary {
+		background-color: $card-bg !important;
+		border-color: $bordo !important;
+		color: $testo;
+	}
+
+	.modal-content {
+		background-color: $card-bg;
+		color: $testo;
+	}
+}
+
+// ---- tema chiaro ----
+body {
+	@include tema(#fafafa, #1a1a1a, #ffffff, #e0e0e0, #6c757d);
+	transition:
+		background-color 200ms ease,
+		color 200ms ease;
+}
+
+// ---- tema scuro ----
+body.dark {
+	@include tema(#121212, #f1f1f1, #1f1f1f, #3a3a3a, #adb5bd);
+
+	.navbar {
+		background-color: $brand-primary-dark !important;
+	}
+
+	// sul fondo scuro blu e verde si leggono poco
+	.card.scarpe .card-title {
+		color: hsl(220, 60%, 65%);
+	}
+
+	.btn-outline-primary:not(.active):not(:hover) {
+		color: hsl(150, 60%, 55%);
+	}
+
+	// la X del modal è nera: la inverto
+	.btn-close {
+		filter: invert(1);
+	}
+}
+
+// ---- card ----
+.card {
+	border-radius: $radius-base;
+	box-shadow: $shadow-card;
+	transition:
+		box-shadow 200ms ease,
+		transform 200ms ease;
+
+	&:hover {
+		box-shadow: $shadow-card-hover;
+		transform: translateY(-3px);
+	}
+
+	.card-title {
+		font-weight: bold;
+	}
+}
+
+// ---- un colore per ogni categoria ----
+@mixin card-prodotto($accent) {
+	// !important: altrimenti nel tema scuro il colore del bordo del tema lo copre
+	border-top: 4px solid $accent !important;
+
+	.card-title {
+		color: $accent;
+	}
+
+	&:hover {
+		box-shadow: 0 6px 18px rgba($accent, 0.3);
+	}
+}
+
+.card.scarpe {
+	@include card-prodotto(hsl(220, 60%, 40%));
+}
+
+.card.abbigliamento {
+	@include card-prodotto(hsl(0, 70%, 50%));
+}
+
+.card.accessori {
+	@include card-prodotto(hsl(45, 90%, 50%));
+}

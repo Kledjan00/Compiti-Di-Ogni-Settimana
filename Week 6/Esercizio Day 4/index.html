@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="it">
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+		<title>EpiShop</title>
+		<!-- Bootstrap dal CDN -->
+		<link
+			rel="stylesheet"
+			href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css"
+			integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB"
+			crossorigin="anonymous"
+		/>
+		<!-- il mio CSS, generato da style.scss: va dopo Bootstrap -->
+		<link rel="stylesheet" href="style.css" />
+	</head>
+	<body>
+		<!-- ---- HEADER ---- -->
+		<!-- navbar di Bootstrap: su telefono i link finiscono nel menu hamburger -->
+		<header>
+			<nav class="navbar navbar-expand-md bg-primary" data-bs-theme="dark">
+				<div class="container">
+					<a href="#" class="navbar-brand fw-bold">EpiShop</a>
+					<button
+						class="navbar-toggler"
+						type="button"
+						data-bs-toggle="collapse"
+						data-bs-target="#menu"
+						aria-controls="menu"
+						aria-expanded="false"
+						aria-label="Apri il menu"
+					>
+						<span class="navbar-toggler-icon"></span>
+					</button>
+					<!-- da tablet in su i link stanno a destra -->
+					<div class="collapse navbar-collapse" id="menu">
+						<ul class="navbar-nav ms-auto">
+							<li class="nav-item"><a href="#" class="nav-link">Prodotti</a></li>
+							<li class="nav-item"><a href="#" class="nav-link">Offerte</a></li>
+							<li class="nav-item"><a href="#" class="nav-link">Contatti</a></li>
+						</ul>
+						<!-- cambia tema chiaro / scuro -->
+						<button id="toggle-tema" type="button" class="btn btn-outline-light ms-md-2 mt-2 mt-md-0">Tema scuro</button>
+					</div>
+				</div>
+			</nav>
+		</header>
+
+		<!-- ---- HERO ---- -->
+		<!-- carousel a 3 slide che scorrono da sole -->
+		<section id="hero" class="carousel slide" data-bs-ride="carousel">
+			<div class="carousel-inner">
+				<div class="carousel-item active bg-primary text-white text-center py-4 py-md-5">
+					<h2 class="fs-2 fw-bold">Saldi di primavera</h2>
+					<p class="mb-0 px-5">Fino al 50% di sconto sui prodotti in evidenza</p>
+				</div>
+				<div class="carousel-item bg-success text-white text-center py-4 py-md-5">
+					<h2 class="fs-2 fw-bold">Nuova collezione</h2>
+					<p class="mb-0 px-5">Scopri gli arrivi della settimana</p>
+				</div>
+				<div class="carousel-item bg-dark text-white text-center py-4 py-md-5">
+					<h2 class="fs-2 fw-bold">Spedizione gratis</h2>
+					<p class="mb-0 px-5">Sopra i 50 € su tutto il sito</p>
+				</div>
+			</div>
+			<!-- le frecce per andare avanti e indietro -->
+			<button class="carousel-control-prev" type="button" data-bs-target="#hero" data-bs-slide="prev">
+				<span class="carousel-control-prev-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Indietro</span>
+			</button>
+			<button class="carousel-control-next" type="button" data-bs-target="#hero" data-bs-slide="next">
+				<span class="carousel-control-next-icon" aria-hidden="true"></span>
+				<span class="visually-hidden">Avanti</span>
+			</button>
+		</section>
+
+		<!-- ---- PRODOTTI ---- -->
+		<main class="container my-4 my-md-5">
+			<div class="row g-4">
+				<!-- sidebar solo da desktop -->
+				<aside class="col-xl-3 d-none d-xl-block">
+					<div class="bg-body-tertiary border rounded p-3">
+						<h3 class="fs-5 fw-bold mb-3">Categorie</h3>
+						<nav>
+							<a href="#" class="d-block text-reset text-decoration-none mb-2">Scarpe</a>
+							<a href="#" class="d-block text-reset text-decoration-none mb-2">Abbigliamento</a>
+							<a href="#" class="d-block text-reset text-decoration-none">Accessori</a>
+						</nav>
+					</div>
+				</aside>
+
+				<!-- senza sidebar prende tutta la larghezza -->
+				<section class="col-12 col-xl-9">
+					<!-- centrato su telefono, a sinistra dal tablet. Il badge rosso è l'extra -->
+					<h2 class="fs-4 fw-bold text-center text-sm-start mb-3 mb-md-4">
+						Prodotti in evidenza <span class="badge bg-danger fs-6">-30%</span>
+					</h2>
+
+					<!-- filtri per categoria -->
+					<div id="filtri" class="mb-4">
+						<button type="button" class="btn btn-outline-primary me-2 mb-2 active" data-categoria="tutti">Tutti</button>
+						<button type="button" class="btn btn-outline-primary me-2 mb-2" data-categoria="scarpe">Scarpe</button>
+						<button type="button" class="btn btn-outline-primary me-2 mb-2" data-categoria="abbigliamento">Abbigliamento</button>
+						<button type="button" class="btn btn-outline-primary me-2 mb-2" data-categoria="accessori">Accessori</button>
+					</div>
+
+					<!-- extra: contatore -->
+					<p class="text-muted mb-3">Mostrati: <span id="contatore">6</span> su 6</p>
+
+					<!-- le card le scrive script.js -->
+					<div id="contenitore-prodotti" class="row"></div>
+				</section>
+			</div>
+		</main>
+
+		<!-- ---- FOOTER ---- -->
+		<footer class="bg-dark text-white text-center py-4">
+			<div class="container">
+				<p class="mb-0">© 2026 EpiShop — tutti i diritti riservati</p>
+			</div>
+		</footer>
+
+		<!-- ---- SCHEDA PRODOTTO (MODAL) ---- -->
+		<!-- una sola: script.js la riempie con il prodotto cliccato -->
+		<div class="modal fade" id="scheda" tabindex="-1" aria-labelledby="scheda-titolo" aria-hidden="true">
+			<div class="modal-dialog">
+				<div class="modal-content">
+					<div class="modal-header">
+						<h2 class="modal-title fs-5 fw-bold" id="scheda-titolo"></h2>
+						<button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Chiudi"></button>
+					</div>
+					<div class="modal-body">
+						<img id="scheda-img" src="https://placehold.co/300x180" class="img-fluid w-100 rounded mb-3" alt="" />
+						<p id="scheda-descrizione"></p>
+						<p id="scheda-prezzo" class="fs-5 fw-bold mb-0"></p>
+					</div>
+					<div class="modal-footer">
+						<button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Chiudi</button>
+						<button type="button" class="btn btn-success">Aggiungi al carrello</button>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- JS di Bootstrap: serve a hamburger, carousel e modal -->
+		<script
+			src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+			integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+			crossorigin="anonymous"
+		></script>
+		<script src="script.js"></script>
+	</body>
+</html>
