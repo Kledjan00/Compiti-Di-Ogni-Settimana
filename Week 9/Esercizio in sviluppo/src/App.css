@@ -1,0 +1,30 @@
+/* tutte le copertine hanno la stessa forma, anche se le immagini sono diverse */
+.copertina {
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+}
+
+/* il bordo c'è sempre (trasparente), così selezionando il libro non si sposta nulla */
+.libro-card {
+  border: 3px solid transparent;
+}
+
+/* il libro selezionato ha il bordo rosso */
+.libro-selezionato {
+  border-color: #dc3545;
+}
+
+.libro-cliccabile {
+  cursor: pointer;
+}
+
+/*le regole valgono solo dentro questa sezione */
+.giorno1 {
+  text-align: center;
+}
+
+.giorno1 img {
+  display: block;
+  width: 256px;
+  margin: 0 auto;
+}
