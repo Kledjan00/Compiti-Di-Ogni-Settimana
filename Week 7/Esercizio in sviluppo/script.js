@@ -1,6 +1,7 @@
-// Mini-libreria — Settimana VII Giorno III
+// Mini-libreria — Settimana VII Giorno IV
 // D2: persistenza in localStorage (i libri sopravvivono al refresh).
-// D3: ricerca su Open Library con fetch + debounce (in fondo al file).
+// D3: ricerca su Open Library con fetch + debounce.
+// D4: async/await con try/catch, login e profilo con DummyJSON (in fondo al file).
 
 
 // === Classi (dal D1) ===
@@ -196,7 +197,15 @@ function mostraErrore(msg) {
 
 let controller;
 
-function cerca(query) {
+// Nuovo D4: fa la fetch, controlla ok e restituisce il JSON
+async function getJSON(url, opzioni) {
+  const r = await fetch(url, opzioni);
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+  return r.json();
+}
+
+// D4: stessa ricerca di ieri, con async/await al posto di .then
+async function cerca(query) {
   // se c'è ancora una ricerca in corso la annullo
   controller?.abort();
   controller = new AbortController();
@@ -207,20 +216,17 @@ function cerca(query) {
   url.searchParams.set("q", query);
   url.searchParams.set("limit", 10);
 
-  fetch(url, { signal })
-    .then((r) => {
-      if (!r.ok) throw new Error(`HTTP ${r.status}`);
-      return r.json();
-    })
-    .then((dati) => renderRisultati(dati.docs))
-    .catch((err) => {
-      // la ricerca annullata non è un vero errore
-      if (err.name === "AbortError") return;
+  try {
+    const dati = await getJSON(url, { signal });
+    renderRisultati(dati.docs);
+  } catch (err) {
+    // la ricerca annullata non è un vero errore
+    if (err.name !== "AbortError") {
       mostraErrore(`Ricerca non riuscita: ${err.message}`);
-    })
-    .finally(() => {
-      if (!signal.aborted) nascondiSpinner();
-    });
+    }
+  } finally {
+    if (!signal.aborted) nascondiSpinner();
+  }
 }
 
 function renderRisultati(docs) {
@@ -263,6 +269,10 @@ document.getElementById("cerca").addEventListener("input", (e) => {
   clearTimeout(timeoutId);
 
   if (query.length < 3) {
+    // annullo la ricerca in corso e tolgo spinner, errore e risultati
+    controller?.abort();
+    nascondiSpinner();
+    errore.hidden = true;
     risultati.innerHTML = "";
     return;
   }
@@ -285,5 +295,134 @@ risultati.addEventListener("click", (e) => {
 });
 
 
-// === Render iniziale (con i dati di localStorage, se presenti) ===
-renderLibri();
+// === Nuovo D4: login e profilo con DummyJSON ===
+
+const AUTH_URL = "https://dummyjson.com/auth";
+const TOKEN_KEY = "auth.token";
+const UTENTE_KEY = "auth.user";
+
+const authBox = document.getElementById("auth-box");
+const profiloSection = document.getElementById("profilo-section");
+
+function getToken() {
+  return localStorage.getItem(TOKEN_KEY);
+}
+
+function getUtente() {
+  return JSON.parse(localStorage.getItem(UTENTE_KEY) ?? "null");
+}
+
+// manda username e password, salva il token e i dati dell'utente
+async function login(username, password) {
+  const r = await fetch(`${AUTH_URL}/login`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ username, password }),
+  });
+  if (!r.ok) throw new Error("Credenziali non valide");
+
+  const dati = await r.json();
+  localStorage.setItem(TOKEN_KEY, dati.accessToken);
+  localStorage.setItem(UTENTE_KEY, JSON.stringify(dati));
+  return dati;
+}
+
+function logout() {
+  localStorage.removeItem(TOKEN_KEY);
+  localStorage.removeItem(UTENTE_KEY);
+  profiloSection.hidden = true;
+  renderAuthBox();
+}
+
+// chiede il profilo mandando il token
+async function caricaProfilo() {
+  const token = getToken();
+  if (!token) return null;
+
+  const r = await fetch(`${AUTH_URL}/me`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+
+  // 401: il token è scaduto o sbagliato, quindi esco da solo
+  if (r.status === 401) {
+    logout();
+    throw new Error("Sessione scaduta, accedi di nuovo");
+  }
+  if (!r.ok) throw new Error(`HTTP ${r.status}`);
+
+  return r.json();
+}
+
+// in alto a destra: saluto + Esci se sono loggato, altrimenti il form
+function renderAuthBox() {
+  const utente = getUtente();
+
+  if (utente) {
+    const saluto = crea("span", "saluto", `Ciao ${utente.firstName}`);
+    const esci = crea("button", "btn-esci", "Esci");
+    esci.type = "button";
+    esci.addEventListener("click", logout);
+    authBox.replaceChildren(saluto, esci);
+    return;
+  }
+
+  // qui innerHTML va bene: è HTML scritto da me, non arriva da un'API
+  authBox.innerHTML = `
+    <form id="form-login">
+      <input type="text" name="username" value="emilys" aria-label="Username" required>
+      <input type="password" name="password" value="emilyspass" aria-label="Password" required>
+      <button type="submit" class="btn-accedi">Accedi</button>
+    </form>
+  `;
+  document.getElementById("form-login").addEventListener("submit", gestisciLogin);
+}
+
+async function gestisciLogin(e) {
+  e.preventDefault();
+  const { username, password } = Object.fromEntries(new FormData(e.target));
+
+  try {
+    await login(username, password);
+    renderAuthBox();
+    await mostraProfilo();
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+async function mostraProfilo() {
+  if (!getToken()) return;
+
+  try {
+    const profilo = await caricaProfilo();
+    // se nel frattempo ho premuto Esci non mostro niente
+    if (!getToken()) return;
+
+    const img = crea("img");
+    img.src = profilo.image;
+    img.alt = `Foto di ${profilo.firstName}`;
+
+    const info = crea("div", "info");
+    info.append(
+      crea("p", "nome", `${profilo.firstName} ${profilo.lastName}`),
+      crea("p", "", `@${profilo.username}`),
+      crea("p", "", profilo.email),
+    );
+
+    document.getElementById("profilo").replaceChildren(img, info);
+    profiloSection.hidden = false;
+  } catch (err) {
+    alert(err.message);
+  }
+}
+
+
+// === Avvio ===
+// prima la libreria salvata, poi il login e (se c'è il token) il profilo
+async function avvio() {
+  renderLibri();
+  renderAuthBox();
+  await mostraProfilo();
+}
+
+avvio();

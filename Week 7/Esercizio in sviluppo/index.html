@@ -3,17 +3,29 @@
   <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mini-libreria — Settimana VII Giorno III</title>
+    <title>Mini-libreria — Settimana VII Giorno sviluppo</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
 
     <header class="site-header">
-      <h1>La mia libreria — esplora Open Library</h1>
-      <p>Cerca libri su Open Library e aggiungili alla tua libreria personale.</p>
+      <!-- a sinistra il titolo, a destra il login -->
+      <div class="header-row">
+        <div class="header-testo">
+          <h1>La mia libreria — esplora Open Library</h1>
+          <p>Cerca libri su Open Library e aggiungili alla tua libreria personale.</p>
+        </div>
+        <div id="auth-box" class="auth-box"></div>
+      </div>
     </header>
 
     <main class="container">
+
+      <!-- profilo, si vede solo dopo il login -->
+      <section id="profilo-section" class="profilo-section" hidden>
+        <h2>Il tuo profilo</h2>
+        <div id="profilo" class="profilo"></div>
+      </section>
 
       <!-- Nuovo D3: ricerca su Open Library -->
       <section class="cerca-section">
