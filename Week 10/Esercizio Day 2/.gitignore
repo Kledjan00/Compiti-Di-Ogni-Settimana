@@ -1,0 +1,5 @@
+node_modules
+dist
+
+# il token resta solo sul mio PC
+.env

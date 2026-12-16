@@ -1,0 +1,5 @@
+node_modules
+dist
+
+# le chiavi restano solo sul mio PC
+.env

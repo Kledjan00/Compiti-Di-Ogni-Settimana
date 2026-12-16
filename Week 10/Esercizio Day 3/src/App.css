@@ -1,0 +1,208 @@
+body {
+  background-color: #221f1f;
+  color: white;
+}
+
+/* ------- navbar ------- */
+.my-navbar {
+  background-color: #221f1f;
+}
+
+.brand {
+  color: #e50914 !important;
+  font-weight: 900;
+  font-size: 1.6rem;
+}
+
+.my-navbar .nav-link {
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.nav-search {
+  display: inline-block;
+  margin-right: 16px;
+}
+
+.nav-search svg {
+  margin-right: 8px;
+}
+
+.nav-search input {
+  display: inline-block;
+  width: 200px;
+}
+
+.nav-icon {
+  display: inline-block;
+  margin-right: 16px;
+  font-size: 0.85rem;
+}
+
+/* ---- riga del titolo ------- */
+.title-bar {
+  margin: 16px 0;
+}
+
+.title-bar h1 {
+  display: inline-block;
+  vertical-align: middle;
+  margin: 0 20px 0 0;
+  font-size: 2rem;
+}
+
+.title-bar .genres {
+  display: inline-block;
+  vertical-align: middle;
+  width: 110px;
+  border-radius: 0;
+}
+
+.view-icons {
+  float: right;
+  font-size: 1.2rem;
+  line-height: 40px;
+}
+
+.view-icons svg {
+  margin-left: 20px;
+}
+
+/* ---------- footer ---------- */
+.my-footer {
+  max-width: 800px;
+  margin: 60px auto 0;
+  padding: 0 16px 16px;
+  color: gray;
+  font-size: 0.8rem;
+}
+
+.social {
+  font-size: 1.5rem;
+  margin-bottom: 16px;
+}
+
+.social svg {
+  margin-right: 20px;
+}
+
+.footer-column {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(100% / 2);
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 768px) {
+  .footer-column {
+    width: calc(100% / 4);
+  }
+}
+
+.footer-column a {
+  color: gray;
+  text-decoration: none;
+  line-height: 2;
+}
+
+.service-code {
+  display: block;
+  margin-bottom: 16px;
+  padding: 6px 10px;
+  border: 1px solid gray;
+  background: none;
+  color: gray;
+}
+
+.service-code:hover {
+  border-color: white;
+  color: white;
+}
+
+/* ---------- gallerie ---------- */
+.gallery {
+  margin-bottom: 32px;
+}
+
+.gallery h2 {
+  font-size: 1.3rem;
+}
+
+/* mobile: 2 locandine per riga
+   (in JSX non ci sono spazi tra gli elementi, quindi niente buchi con inline-block) */
+.movie-box {
+  display: inline-block;
+  vertical-align: top;
+  width: calc(100% / 2);
+  padding: 3px;
+}
+
+/* tablet: 4 per riga */
+@media (min-width: 768px) {
+  .movie-box {
+    width: calc(100% / 4);
+  }
+}
+
+/* desktop: 6 per riga */
+@media (min-width: 992px) {
+  .movie-box {
+    width: calc(100% / 6);
+  }
+}
+
+.movie-button {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+.movie-poster {
+  display: block;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  transition: transform 0.2s;
+}
+
+/* scale parte dal centro */
+.movie-button:hover .movie-poster {
+  transform: scale(1.1);
+}
+
+/* la locandina ingrandita deve stare sopra le altre */
+.movie-button:hover {
+  position: relative;
+  z-index: 1;
+}
+
+.no-poster {
+  padding: 40px 10px;
+  background-color: #444;
+  color: white;
+}
+
+.carosello {
+  margin-bottom: 32px;
+}
+
+.carosello img {
+  display: block;
+  margin: 0 auto;
+  height: 400px;
+}
+
+/* ---------- pagine ---------- */
+.movie-button {
+  text-decoration: none;
+}
+
+.detail-poster {
+  display: block;
+  width: 250px;
+  margin-bottom: 16px;
+}
