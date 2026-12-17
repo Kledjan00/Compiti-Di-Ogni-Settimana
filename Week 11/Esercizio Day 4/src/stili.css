@@ -1,0 +1,26 @@
+.scheda {
+  padding: 8px 12px;
+  margin-bottom: 8px;
+}
+
+.colonna-titolo {
+  display: inline-block;
+  width: 60%;
+  vertical-align: middle;
+}
+
+.colonna-autore {
+  display: inline-block;
+  width: 40%;
+  vertical-align: middle;
+}
+
+.copertina {
+  display: inline-block;
+  margin-bottom: 16px;
+}
+
+/* così la descrizione va a capo come sul sito */
+.descrizione {
+  white-space: pre-line;
+}
